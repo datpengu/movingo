@@ -115,17 +115,47 @@ function legName(leg) {
 }
 
 
+
+function legIcon(leg) {
+    if (leg.type === "WALK") return "directions_walk";
+    if (leg.type === "TRSF") return "sync_alt";
+
+    const name = legName(leg).toLowerCase();
+
+    if (name.includes("buss") || name.includes("bus")) {
+        return "directions_bus";
+    }
+
+    if (name.includes("pendeltåg") || name.includes("tåg") || name.includes("train")) {
+        return "train";
+    }
+
+    if (name.includes("tunnelbana") || name.includes("metro")) {
+        return "subway";
+    }
+
+    if (name.includes("spårvagn") || name.includes("tram")) {
+        return "tram";
+    }
+
+    return "train";
+}
+
+
 function renderJourneys(journeys) {
     $("journey-results").hidden = false;
 
-    $("results").innerHTML = journeys.map((journey) => {
+    $("results").innerHTML = journeys.map((journey, index) => {
         const legs = journey.LegList?.Leg || [];
         const first = legs[0]?.Origin;
         const last = legs.at(-1)?.Destination;
+
         const changes = Math.max(
             0,
             legs.filter((leg) => leg.type === "JNY").length - 1
         );
+
+        const detailsId = `journey-details-${index}`;
 
         return `
             <article class="journey-card">
@@ -161,10 +191,24 @@ function renderJourneys(journeys) {
                     <span>${escapeHtml(last?.name || "")}</span>
                 </div>
 
-                <div class="journey-details">
+                <button
+                    type="button"
+                    class="journey-toggle"
+                    aria-expanded="false"
+                    aria-controls="${detailsId}"
+                >
+                    <span>Visa detaljer</span>
+                    <span class="journey-chevron" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="journey-details" id="${detailsId}" hidden>
                     <ol class="journey-timeline">
                         ${legs.map((leg) => `
-                            <li class="journey-leg">
+                            <li class="journey-leg ${
+                                leg.type === "WALK" ? "leg-walk" :
+                                leg.type === "TRSF" ? "leg-transfer" :
+                                "leg-transport"
+                            }">
                                 <div class="leg-time">
                                     <span>${escapeHtml(leg.Origin?.time || "")}</span>
                                     <span>${escapeHtml(leg.Destination?.time || "")}</span>
@@ -176,8 +220,14 @@ function renderJourneys(journeys) {
                                 </div>
 
                                 <div class="leg-info">
-                                    <strong>${escapeHtml(legName(leg))}</strong>
-                                    <span>${escapeHtml(leg.Origin?.name || "")}</span>
+                                    <span class="leg-icon material-symbols-outlined">
+                                        ${legIcon(leg)}
+                                    </span>
+
+                                    <span class="leg-origin">
+                                        ${escapeHtml(leg.Origin?.name || "")}
+                                    </span>
+
                                     <span class="leg-destination">
                                         ${escapeHtml(leg.Destination?.name || "")}
                                     </span>
@@ -191,3 +241,34 @@ function renderJourneys(journeys) {
         `;
     }).join("");
 }
+
+
+$("results").addEventListener("click", (event) => {
+    const button = event.target.closest(".journey-toggle");
+
+    if (!button) return;
+
+    const detailsId = button.getAttribute("aria-controls");
+    const details = $(detailsId);
+
+    if (!details) return;
+
+    const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+    // Close all other expanded journeys
+    $("results").querySelectorAll(".journey-toggle").forEach((otherButton) => {
+        const otherDetails = $(otherButton.getAttribute("aria-controls"));
+
+        otherButton.setAttribute("aria-expanded", "false");
+        otherButton.querySelector("span:first-child").textContent = "Visa detaljer";
+
+        if (otherDetails) otherDetails.hidden = true;
+    });
+
+    // Open this journey if it was previously collapsed
+    if (!isExpanded) {
+        button.setAttribute("aria-expanded", "true");
+        button.querySelector("span:first-child").textContent = "Dölj detaljer";
+        details.hidden = false;
+    }
+});

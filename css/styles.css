@@ -120,7 +120,7 @@ h3 {
     margin-bottom: 1rem;
 }
 
-p {
+p, li {
     font-family: "Figtree", sans-serif;
     font-optical-sizing: auto;
     font-weight: 300;
@@ -187,8 +187,7 @@ section a.alternate-btn {
     height: 7.5vh;
 }
 
-#hero_sec a,
-#appLink_sec a {
+#hero_sec a, #appLink_sec a, #contact_sec a {
     display: inline-block;
 }
 
@@ -215,7 +214,7 @@ section a.alternate-btn {
 
 #hero_sec main {
     float: left;
-    width: 42vw;
+    max-width: 37vw;
 }
 
 #hero_sec aside {
@@ -301,9 +300,9 @@ section a.alternate-btn {
     animation: scroll-logos 20s linear infinite;
 }
 
-#logoMarquee_sec:hover .logo-track {
+/*#logoMarquee_sec:hover .logo-track {
     animation-play-state: paused;
-}
+}*/
 
 .logo-group {
     display: flex;
@@ -396,21 +395,25 @@ section a.alternate-btn {
     filter: brightness(0) saturate(100%) invert(41%) sepia(73%) saturate(3810%) hue-rotate(191deg) brightness(100%) contrast(100%);
 }
 
-#appLink_sec {
+#appLink_sec, #contact_sec {
     padding: 12.5vh 0;
     width: 100vw;
     text-align: center;
     border-top: #555 1px solid;
 }
 
-#appLink_sec h1{
+#appLink_sec h1, #contact_sec h2 {
     margin-top: 0;
     margin-bottom: 2.5vh;
 }
-#appLink_sec p {
+#appLink_sec p, #contact_sec p {
     font-size: clamp(18px, calc(13.714px + 1.19vw), 28px);
     margin-top: 0;
     margin-bottom: 3.5vh;
+}
+
+#contact_sec {
+    background-color: #1b1f26;
 }
 
 footer {
@@ -500,49 +503,12 @@ footer ul li a:hover {
     background-color: #555;
 }
 
-
-form  {
-    font-family: "Bricolage Grotesque", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 500;
-    font-style: normal;
-    font-variation-settings:
-        "wdth" 100;
-
-    color: white;
+#faq_sec, #form_sec, #privacy-policy_sec {
+    margin: 7.5vh 3vw;
 }
 
-#location_sec {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 5rem;
-    width: 90vw;
-}
-
-#location_sec input[id=origin], #location_sec input[id=destination] {
-    height: 45px;
-    width: 20vw;
-}
-
-#location_sec button{
-    border-radius: 50%;
-    height: 50px;
-    width: 50px;
-    border: #555 1px solid;
-}
-
-#location_sec button img {
-    height: 25px;
-    margin: auto;
-}
-
-#faq_sec {
-    margin: 15vh 3vw;
-}
-
-.faq-container {
-    max-width: 800px; 
+.faq-container, .contact-container, .policy-container {
+    max-width: 900px; 
     margin: 50px auto; 
     padding: 20px;
 
@@ -554,10 +520,58 @@ form  {
     color: white;
 }
 
-.faq-accordion {
+.policy-container h2 {
+    margin-bottom: 10px;
+}
+
+.faq-accordion, .form-container {
     border: #555 1px solid;
     border-radius: 16px;
     background-color: #1b1f26;
+}
+
+.form-container form {
+    margin: 20px;
+}
+
+form input, form select, form textarea {
+    background-color: #0e1116;
+    border: #555 1px solid;
+    border-radius: 8px;
+    width: 97%;
+    padding: 12px;
+    color: white;
+}
+
+form select {
+    width: calc(100% + 1px)
+}
+
+form textarea {
+    height: 17.5vh;
+}
+
+form label {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+form button[type=submit] {
+    padding: 12px 30px;
+    background-color: rgba(0, 136, 254);
+    border-radius: 8px;
+    color: white;
+    border: none;
+}
+
+.form-container form div {
+    margin-bottom: 1rem;
+}
+
+.form-container h3, .form-container p {
+    width: 100%;
+    text-align: center;
+    margin: 3vw 0;
 }
 
 .faq-item {
@@ -590,10 +604,7 @@ form  {
     transition: background-color 0.3s ease;
 
     border-radius: 16px;
-}
-
-.faq-question:hover {
-    background-color: #1b1f26;
+    border-bottom: #1b1f26 1px dashed;
 }
 
 .faq-question .arrow {
@@ -606,6 +617,13 @@ form  {
     transform: scale(-1); 
 }
 
+.faq-question.active {
+    border-bottom: #555 1px dashed;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+    transition: border-bottom-color 0.2s linear;
+}
+
 .faq-answer {
     max-height: 0; 
     overflow: hidden;
@@ -616,7 +634,8 @@ form  {
 }
 
 .faq-answer p {
-    padding: 20px;
+    padding: 10px 20px;
+    padding-top: 10px;
     font-size: 16px;
     line-height: 1.5;
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
     
     <link rel="stylesheet" href="../css/styles.css">
 
-    <title>MovingoPlanner</title>
+    <title>FAQ - MovingoPlanner</title>
 </head>
 <body>
     <header>MovingoPlanner är under utveckling just nu!</header>
@@ -26,94 +26,144 @@
         </ul>
     </nav>
 
+ 
     <section id="faq_sec">
         <div class="faq-container">
-            <h2>FAQ</h2>
+            <h2>Vanliga frågor</h2>
+
             <div class="faq-accordion">
+
                 <div class="faq-item">
                     <button class="faq-question">
-                        What is your return policy?
+                        Vad är MovingoPlanner?
                         <span class="arrow">&#x2304;</span>
                     </button>
                     <div class="faq-answer">
-                        <p>You can return any item within 30 days of purchase for a full refund.</p>
+                        <p>MovingoPlanner är en reseplanerare som hjälper dig att hitta och planera kollektivtrafikresor i Mälardalen. Målet är att samla flera trafikoperatörer i en och samma tjänst och göra det enklare att hitta smidiga resvägar.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        Do you offer international shipping?
+                        Vilken kollektivtrafik kan jag söka efter?
                         <span class="arrow">&#x2304;</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes, we ship to most countries worldwide. Shipping fees apply.</p>
+                        <p>MovingoPlanner använder reseinformation från ResRobot för att visa tillgängliga reseförslag. Vilka trafikslag och operatörer som visas beror på den information som finns tillgänglig via tjänsten.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        Do you offer international shipping?
+                        Varifrån hämtas reseinformationen?
                         <span class="arrow">&#x2304;</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes, we ship to most countries worldwide. Shipping fees apply.</p>
+                        <p>Reseplaneringen använder ResRobots API för att hämta information om hållplatser och reseförslag. För tåg används även Trafikverkets API för att hämta trafikinformation och tågannonseringar.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        Do you offer international shipping?
+                        Är reseinformationen uppdaterad i realtid?
                         <span class="arrow">&#x2304;</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes, we ship to most countries worldwide. Shipping fees apply.</p>
+                        <p>Reseplaneringen baseras på den information som tillhandahålls av ResRobot. Tågannonseringar och trafikinformation hämtas från Trafikverket. Informationen kan uppdateras löpande, men vi kan inte garantera att alla uppgifter alltid är helt aktuella.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        Do you offer international shipping?
+                        Hur söker jag efter en resa?
                         <span class="arrow">&#x2304;</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes, we ship to most countries worldwide. Shipping fees apply.</p>
+                        <p>Fyll i din avresehållplats och destination genom att välja hållplatserna i förslagslistorna. Välj sedan datum och tid och tryck på "Sök resor". Du kan även välja om du vill söka efter avgångstid eller ankomsttid.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question">
-                        How can I track my order?
+                        Vad innebär direktresa och byte?
                         <span class="arrow">&#x2304;</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Once your order is shipped, we will send you a tracking number via email.</p>
+                        <p>En direktresa innebär att du kan resa hela vägen utan att byta fordon. Om en resa innehåller ett eller flera byten behöver du byta till ett annat fordon under resans gång. Du kan expandera ett reseförslag för att se resans olika delar.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Hur fungerar tågannonseringarna?
+                        <span class="arrow">&#x2304;</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>MovingoPlanner använder Trafikverkets tågannonseringar för att visa tillgänglig trafikinformation om tåg. Informationen kan exempelvis hjälpa dig att se vilket spår ett tåg avgår från och följa eventuella förändringar i trafiken.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Kan jag se förseningar och inställda tåg?
+                        <span class="arrow">&#x2304;</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Trafikverkets trafikinformation kan innehålla uppgifter om förseningar, inställda avgångar och andra trafikförändringar. Vilken information som visas beror på vilka uppgifter som finns tillgängliga för det aktuella tåget.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Varför hittar jag inte min hållplats eller resa?
+                        <span class="arrow">&#x2304;</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Det kan bero på att hållplatsen eller resan inte finns tillgänglig i den data som hämtas från ResRobot. Kontrollera stavningen och prova gärna en närliggande hållplats eller en annan avgångstid.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Kan jag lita på alla avgångstider?
+                        <span class="arrow">&#x2304;</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Avgångstider och reseförslag hämtas från externa datakällor. Trafikförändringar kan ske med kort varsel, så kontrollera alltid aktuell trafikinformation hos trafikoperatören eller Trafikverket innan avresa.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Kostar det något att använda MovingoPlanner?
+                        <span class="arrow">&#x2304;</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Nej, MovingoPlanner är tänkt att vara kostnadsfri att använda. Eventuella biljettkostnader tillkommer hos respektive trafikoperatör.</p>
                     </div>
                 </div>
 
                 <div class="faq-item faq-item-last">
                     <button class="faq-question">
-                        Do you offer international shipping?
+                        Är MovingoPlanner fortfarande under utveckling?
                         <span class="arrow">&#x2304;</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes, we ship to most countries worldwide. Shipping fees apply.</p>
+                        <p>Ja! MovingoPlanner utvecklas fortfarande och nya funktioner och förbättringar kan tillkomma. Vissa delar av tjänsten kan därför vara begränsade eller förändras över tid.</p>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <section>
 
-            <div>
-                <h2>
-                    Är något oklart?
-                </h2>
-                <p>
-                    test
-                </p>
-            </div>
-
+    <section id="contact_sec">
+        <h2>Är något oklart?</h2>
+        <p>Tveka inte att kontakta oss genom<br>förmuläret på vår kontakt sida.</p>
+        <a href="../contact/">
+            Kontakta oss
+        </a>
     </section>
 
     <footer>

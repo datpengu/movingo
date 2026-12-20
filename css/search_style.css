@@ -1,59 +1,97 @@
 
 /* ========================================
-   JOURNEY SEARCH – MOVINGOPLANNER
+   MOVINGOPLANNER – JOURNEY SEARCH
+======================================== */
+
+/* Design tokens */
+
+:root {
+    color-scheme: dark;
+
+    --background: #0E1116;
+    --surface: #1B1F26;
+    --surface-secondary: #242731;
+    --surface-hover: #292F39;
+
+    --accent: rgba(0, 136, 254);
+    --accent-hover: #80B2FF;
+
+    --text-primary: #FFFFFF;
+    --text-secondary: #AAB4C2;
+    --text-muted: #747F8E;
+
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: #414956;
+
+    --radius-card: 18px;
+    --radius-input: 12px;
+
+    --page-width: 1200px;
+}
+
+
+/* ========================================
+   PAGE
 ======================================== */
 
 #journey_sec {
-    min-height: 100vh;
     box-sizing: border-box;
-    padding: 20vh 5vw 8vh;
-    max-width: 1200px;
+    width: 100%;
+    max-width: var(--page-width);
+    min-height: 100vh;
     margin: 0 auto;
+    padding: 180px 30px 80px;
+    color: var(--text-primary);
+}
+
+#journey_sec *,
+#journey_sec *::before,
+#journey_sec *::after {
+    box-sizing: border-box;
 }
 
 #journey_sec > h1 {
+    margin: 0 0 35px;
+    font-family: "Bricolage Grotesque", sans-serif;
     font-size: clamp(42px, 5vw, 64px);
-    margin: 0 0 2rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--text-primary);
 }
 
-/* Search form */
+
+/* ========================================
+   SEARCH FORM
+======================================== */
 
 #journey-search {
-    background-color: #1b1f26;
-    border: 1px solid #353b45;
-    border-radius: 20px;
-    padding: clamp(20px, 3vw, 40px);
-
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
     align-items: end;
-    gap: 1.5rem;
+    gap: 18px;
+
+    padding: clamp(22px, 3vw, 36px);
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
 
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-}
 
-#journey-search > label:not([for="arrival"]) {
-    display: block;
-    width: 100%;
-    margin-bottom: -1.2rem;
-}
-
-#journey-search label,
-#location_sec label {
     font-family: "Figtree", sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: #c5cbd5;
-    display: inline-block;
-    margin-bottom: 9px;
 }
+
+/* Locations */
 
 #location_sec {
-    width: 100%;
+    grid-column: 1 / -1;
+
     display: grid;
     grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
     align-items: end;
-    gap: 1rem;
+    gap: 16px;
+
+    width: 100%;
 }
 
 #location_sec > div {
@@ -61,142 +99,165 @@
     min-width: 0;
 }
 
-#location_sec input {
-    width: 100%;
-    height: 52px;
-    box-sizing: border-box;
+/* Labels */
+
+#journey-search label {
+    display: inline-block;
+    margin-bottom: 9px;
+
+    color: var(--text-secondary);
+    font-family: "Figtree", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
 }
 
+/* Inputs */
+
 #journey-search input:not([type="checkbox"]) {
-    background-color: #11151b;
-    border: 1px solid #414956;
-    border-radius: 10px;
+    width: 100%;
+    height: 50px;
     padding: 0 15px;
 
-    color: white;
+    background: var(--background);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-input);
+
+    color: var(--text-primary);
     font-family: "Figtree", sans-serif;
     font-size: 15px;
 
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
 
-#journey-search input:not([type="checkbox"]):focus {
-    border-color: #0088fe;
-    box-shadow: 0 0 0 3px rgba(0, 136, 254, 0.15);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
 #journey-search input::placeholder {
-    color: #727c8b;
+    color: var(--text-muted);
+}
+
+#journey-search input:not([type="checkbox"]):focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(102, 163, 255, 0.15);
+}
+
+/* Date and time */
+
+#journey-search label[for="date"] {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#journey-search #date {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+#journey-search label[for="time"] {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#journey-search #time {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+#journey-search input[type="date"],
+#journey-search input[type="time"] {
+    min-width: 0;
+    color-scheme: dark;
 }
 
 /* Swap button */
 
 #location_sec button {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    border: 1px solid #414956;
-    background-color: #252c36;
-
     display: flex;
     align-items: center;
     justify-content: center;
 
+    width: 48px;
+    height: 48px;
+    padding: 0;
+
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 #location_sec button:hover {
-    background-color: #303b49;
+    background: var(--surface-hover);
     transform: rotate(180deg);
 }
 
 #location_sec button img {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     object-fit: contain;
-}
 
-/* Station suggestions */
-
-#origin-options,
-#destination-options {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    width: 100%;
-    z-index: 50;
-
-    background-color: #252c36;
-    border: 1px solid #414956;
-    border-radius: 10px;
-    padding: 5px;
-
-    color: white;
-    font-family: "Figtree", sans-serif;
-    font-size: 14px;
-
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-}
-
-#origin-options option,
-#destination-options option {
-    padding: 10px;
-    border-radius: 6px;
-}
-
-#origin-options option:hover,
-#destination-options option:hover {
-    background-color: #0088fe;
-}
-
-/* Date and time */
-
-#journey-search input[type="date"],
-#journey-search input[type="time"] {
-    min-width: 150px;
-    height: 48px;
-    box-sizing: border-box;
-    color-scheme: dark;
+    filter: brightness(0) saturate(100%) invert(41%) sepia(73%) saturate(3810%) hue-rotate(191deg) brightness(100%) contrast(100%);
 }
 
 /* Arrival checkbox */
 
-#journey-search input[type="checkbox"] {
+#journey-search #arrival {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: start;
+    align-self: center;
+
     width: 18px;
     height: 18px;
-    accent-color: #0088fe;
+    margin: 0;
+
+    accent-color: var(--accent);
     cursor: pointer;
-    margin: 0 0 3px;
 }
 
 #journey-search label[for="arrival"] {
-    margin: 0;
+    grid-column: 3;
+    grid-row: 2;
+    align-self: end;
+    margin-bottom: 9px;
+
     cursor: pointer;
 }
 
-/* Search button */
+/* Submit button */
 
 #journey-search button[type="submit"] {
-    height: 48px;
-    padding: 0 28px;
+    grid-column: 4;
+    grid-row: 3;
 
-    background-color: #0088fe;
+    height: 50px;
+    padding: 0 26px;
+
+    background: var(--accent);
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius-input);
 
-    color: white;
+    color: #0E1116;
     font-family: "Figtree", sans-serif;
     font-size: 15px;
     font-weight: 700;
 
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 #journey-search button[type="submit"]:hover {
-    background-color: #0073d9;
+    background: var(--accent-hover);
     transform: translateY(-2px);
 }
 
@@ -204,81 +265,65 @@
     transform: translateY(0);
 }
 
-/* Status message */
-
-#status {
-    margin: 1.5rem 0;
-    font-family: "Figtree", sans-serif;
-    font-size: 14px;
-    color: #aeb8c7;
-}
-
-/* Journey results */
-
-#journey-results {
-    margin-top: 4rem;
-}
-
-#journey-results h2 {
-    font-size: clamp(26px, 3vw, 36px);
-    margin-bottom: 1.5rem;
-}
-
-#results {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
 
 /* ========================================
-   RESPONSIVE
+   STATION SUGGESTIONS
 ======================================== */
 
-@media (max-width: 700px) {
-    #journey_sec {
-        padding: 17vh 5vw 6vh;
-    }
+#origin-options,
+#destination-options {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    z-index: 50;
 
-    #location_sec {
-        grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
-        gap: 0.5rem;
-    }
+    width: 100%;
+    max-height: 240px;
+    padding: 5px;
 
-    #location_sec button {
-        width: 42px;
-        height: 42px;
-    }
+    overflow-y: auto;
 
-    #journey-search {
-        gap: 1.25rem;
-    }
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
 
-    #journey-search > input:not([type="checkbox"]) {
-        width: 100%;
-        box-sizing: border-box;
-    }
+    color: var(--text-primary);
+    font-family: "Figtree", sans-serif;
+    font-size: 14px;
 
-    #journey-search button[type="submit"] {
-        width: 100%;
-    }
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
-@media (max-width: 450px) {
-    #location_sec {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    #location_sec button {
-        justify-self: center;
-        transform: rotate(90deg);
-    }
-
-    #location_sec button:hover {
-        transform: rotate(270deg);
-    }
+#origin-options option,
+#destination-options option {
+    padding: 10px;
+    border-radius: 7px;
 }
 
+#origin-options option:checked,
+#destination-options option:checked {
+    background: var(--accent);
+    color: #0E1116;
+}
+
+
+/* ========================================
+   STATUS MESSAGE
+======================================== */
+
+#status:not(:empty) {
+    margin: 22px 0;
+    padding: 13px 16px;
+
+    background: rgba(102, 163, 255, 0.08);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px 10px 10px 4px;
+
+    color: var(--text-secondary);
+    font-family: "Figtree", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
 
 
 /* ========================================
@@ -286,138 +331,165 @@
 ======================================== */
 
 #journey-results {
-    margin-top: 5rem;
+    margin-top: 65px;
 }
 
 #journey-results h2 {
-    margin-bottom: 2rem;
-}
+    margin: 0 0 25px;
 
-/* Results container */
+    color: var(--text-primary);
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
 
 #results {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 16px;
 }
 
-/* Journey card */
+
+/* ========================================
+   JOURNEY CARD
+======================================== */
 
 .journey-card {
-    background: #1b1f26;
-    border: 1px solid #353b45;
-    border-radius: 16px;
-    padding: 1.75rem 2rem;
+    padding: 28px 30px;
 
-    transition: border-color 0.2s ease,
-                transform 0.2s ease,
-                background-color 0.2s ease;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        background-color 0.2s ease;
 }
 
 .journey-card:hover {
-    border-color: #0088fe;
-    background-color: #1e242d;
+    border-color: rgba(102, 163, 255, 0.5);
+    background: var(--surface-hover);
     transform: translateY(-2px);
 }
 
-/* Header */
+
+/* Journey header */
 
 .journey-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 2rem;
+    gap: 24px;
 }
 
 .journey-times {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 20px;
 }
 
 .departure-time,
 .arrival-time {
+    color: var(--text-primary);
     font-family: "Bricolage Grotesque", sans-serif;
-    font-size: clamp(24px, 3vw, 34px);
+    font-size: clamp(25px, 3vw, 34px);
     font-weight: 700;
-    color: white;
     font-variant-numeric: tabular-nums;
 }
 
 .journey-time-line {
+    position: relative;
+
     width: clamp(35px, 7vw, 100px);
     height: 2px;
-    background: #0088fe;
-    position: relative;
+
+    background: var(--accent);
 }
 
 .journey-time-line::after {
     content: "";
+
     position: absolute;
-    right: 0;
     top: -4px;
+    right: 0;
+
     width: 10px;
     height: 10px;
+
+    background: var(--accent);
     border-radius: 50%;
-    background: #0088fe;
 }
+
+
+/* Journey summary */
 
 .journey-summary {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 12px;
+
     font-family: "Figtree", sans-serif;
     font-size: 14px;
 }
 
 .journey-duration {
-    color: white;
+    color: var(--text-primary);
     font-weight: 600;
 }
 
 .journey-changes {
-    color: #aab4c2;
-    background: #292f39;
-    border-radius: 20px;
     padding: 6px 12px;
+
+    background: var(--surface-secondary);
+    border-radius: 20px;
+
+    color: var(--text-secondary);
 }
 
-/* Route */
+
+/* Journey route */
 
 .journey-route {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 10px;
 
-    margin-top: 0.5rem;
+    margin-top: 8px;
 
+    color: var(--text-secondary);
     font-family: "Figtree", sans-serif;
     font-size: 14px;
-    color: #9ba6b5;
 }
 
 .route-arrow {
-    color: #0088fe;
+    color: var(--accent);
 }
 
-/* Journey details */
+
+/* ========================================
+   JOURNEY DETAILS
+======================================== */
 
 .journey-details {
-    border-top: 1px solid #353b45;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
+    margin-top: 24px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border);
 }
 
 .journey-timeline {
-    list-style: none;
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 
 .journey-leg {
     display: grid;
     grid-template-columns: 65px 20px minmax(0, 1fr);
-    gap: 1rem;
+    gap: 14px;
+
     min-height: 75px;
 }
 
@@ -425,12 +497,13 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
     padding: 2px 0 15px;
 
+    color: var(--text-secondary);
     font-family: "Figtree", sans-serif;
     font-size: 13px;
     font-weight: 600;
-    color: #c5cbd5;
     font-variant-numeric: tabular-nums;
 }
 
@@ -441,19 +514,22 @@
 }
 
 .leg-dot {
+    z-index: 1;
+
     width: 10px;
     height: 10px;
-    border: 2px solid #0088fe;
+
+    background: var(--surface);
+    border: 2px solid var(--accent);
     border-radius: 50%;
-    background: #1b1f26;
-    z-index: 1;
 }
 
 .leg-line {
     flex: 1;
     width: 2px;
-    background: #414956;
     margin-top: 3px;
+
+    background: var(--border-strong);
 }
 
 .journey-leg:last-child .leg-line {
@@ -464,84 +540,494 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
+
     padding-bottom: 20px;
 
+    color: var(--text-secondary);
     font-family: "Figtree", sans-serif;
     font-size: 13px;
-    color: #aab4c2;
 }
 
 .leg-info strong {
+    color: var(--text-primary);
     font-size: 14px;
-    color: white;
     font-weight: 600;
 }
 
 .leg-destination {
-    color: #747f8e;
+    color: var(--text-muted);
 }
 
-/* Responsive */
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+    #journey_sec {
+        padding-top: 155px;
+    }
+
+    #journey-search {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #journey-search label[for="date"] {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #journey-search #date {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    #journey-search label[for="time"] {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #journey-search #time {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    #journey-search label[for="arrival"] {
+        grid-column: 1;
+        grid-row: 4;
+        align-self: center;
+        margin: 0;
+    }
+
+    #journey-search #arrival {
+        grid-column: 1;
+        grid-row: 4;
+        justify-self: start;
+        margin-right: 8px;
+        transform: translateX(0);
+    }
+
+    #journey-search button[type="submit"] {
+        grid-column: 2;
+        grid-row: 4;
+        width: 100%;
+    }
+}
 
 @media (max-width: 600px) {
+    #journey_sec {
+        padding: 135px 18px 55px;
+    }
+
+    #journey_sec > h1 {
+        margin-bottom: 25px;
+        letter-spacing: -1.5px;
+    }
+
+    #journey-search {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        padding: 22px;
+    }
+
+    #location_sec {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #location_sec button {
+        justify-self: center;
+        transform: rotate(90deg);
+    }
+
+    #location_sec button:hover {
+        transform: rotate(270deg);
+    }
+
+    #journey-search label[for="date"],
+    #journey-search label[for="time"],
+    #journey-search #date,
+    #journey-search #time,
+    #journey-search label[for="arrival"],
+    #journey-search #arrival,
+    #journey-search button[type="submit"] {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    #journey-search label[for="arrival"] {
+        padding-left: 27px;
+    }
+
+    #journey-search #arrival {
+        position: absolute;
+        margin-top: 0;
+    }
+
+    #journey-search button[type="submit"] {
+        width: 100%;
+    }
+
     .journey-card {
-        padding: 1.25rem;
+        padding: 22px 18px;
     }
 
     .journey-header {
         align-items: flex-start;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 12px;
     }
 
     .journey-times {
         width: 100%;
         justify-content: space-between;
+        gap: 10px;
     }
 
     .journey-summary {
         flex-wrap: wrap;
     }
+
+    .journey-leg {
+        grid-template-columns: 48px 18px minmax(0, 1fr);
+        gap: 10px;
+    }
 }
 
 
+/* ========================================
+   LIGHT MODE
+======================================== */
 
-/* Page background details */
+@media (prefers-color-scheme: light) {
+    :root {
+        color-scheme: light;
 
-#journey_sec {
-    position: relative;
+        --background: #F5F7FC;
+        --surface: #FFFFFF;
+        --surface-secondary: #EBF0F7;
+        --surface-hover: #F7F9FD;
+
+        --accent: #1F5CC7;
+        --accent-hover: #174CA9;
+
+        --text-primary: #171C26;
+        --text-secondary: #596579;
+        --text-muted: #8993A3;
+
+        --border: rgba(20, 35, 60, 0.1);
+        --border-strong: #D5DCE7;
+    }
+
+    #journey-search input:not([type="checkbox"]) {
+        background: #F5F7FC;
+    }
+
+    #location_sec button {
+        background: var(--surface-secondary);
+    }
+
+    #location_sec button:hover {
+        background: #DDE6F3;
+    }
+
+    .journey-card {
+        box-shadow: 0 5px 20px rgba(20, 35, 60, 0.04);
+    }
+
+    .journey-card:hover {
+        border-color: rgba(31, 92, 199, 0.35);
+    }
+
+    .leg-dot {
+        background: var(--surface);
+    }
+
+    #status:not(:empty) {
+        background: rgba(31, 92, 199, 0.06);
+    }
 }
 
-#journey_sec > h1 {
-    letter-spacing: -2px;
+
+/* ========================================
+   ACCESSIBILITY & FINISHING TOUCHES
+======================================== */
+
+#journey_sec ::selection {
+    background: rgba(102, 163, 255, 0.35);
+    color: var(--text-primary);
 }
 
-/* Search card */
-
-#journey-search {
-    position: relative;
-    overflow: visible;
+#journey_sec button:focus-visible,
+#journey_sec input:focus-visible,
+#journey_sec select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
-/* Status message */
 
-#status:not(:empty) {
-    background: rgba(0, 136, 254, 0.08);
-    border-left: 3px solid #0088fe;
-    padding: 12px 16px;
-    border-radius: 4px 10px 10px 4px;
+/* ========================================
+   JOURNEY LEG TYPES
+======================================== */
+
+.leg-transport .leg-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border: 2px solid var(--accent);
 }
 
-/* Smooth focus transitions */
-
-#journey-search input,
-#journey-search button {
-    transition: all 0.2s ease;
+.leg-walk .leg-dot,
+.leg-transfer .leg-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--surface);
+    border: 2px solid var(--text-muted);
 }
 
-/* Selection color */
+.leg-walk .leg-info strong,
+.leg-transfer .leg-info strong {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
 
-::selection {
-    background: rgba(0, 136, 254, 0.4);
-    color: white;
+.leg-walk .leg-time,
+.leg-transfer .leg-time {
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   EXPANDABLE JOURNEY DETAILS
+======================================== */
+
+.journey-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px 0 0;
+
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+
+    color: var(--accent);
+    font-family: "Figtree", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.journey-toggle:hover {
+    color: var(--accent-hover);
+}
+
+.journey-chevron {
+    display: inline-block;
+    font-size: 20px;
+    line-height: 1;
+
+    transition: transform 0.2s ease;
+}
+
+.journey-toggle[aria-expanded="true"] .journey-chevron {
+    transform: rotate(180deg);
+}
+
+.journey-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Expanded content */
+
+.journey-details {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.journey-details[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   TRANSPORT TIMELINE
+======================================== */
+
+.journey-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Individual leg */
+
+.journey-leg {
+    display: grid;
+    grid-template-columns: 58px 20px minmax(0, 1fr);
+    gap: 14px;
+    min-height: 82px;
+}
+
+/* Times */
+
+.leg-time {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1px 0 17px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Timeline indicator */
+
+.leg-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.leg-dot {
+    z-index: 1;
+    flex-shrink: 0;
+
+    width: 12px;
+    height: 12px;
+
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+}
+
+.leg-line {
+    flex: 1;
+    width: 2px;
+    min-height: 20px;
+    margin-top: 3px;
+
+    background: var(--border-strong);
+}
+
+/* Transport */
+
+.leg-transport .leg-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.leg-transport .leg-info strong {
+    color: var(--text-primary);
+}
+
+/* Walking */
+
+.leg-walk .leg-dot {
+    width: 9px;
+    height: 9px;
+
+    background: var(--surface);
+    border-color: var(--text-muted);
+}
+
+.leg-walk .leg-info strong {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Transfers */
+
+.leg-transfer .leg-dot {
+    width: 9px;
+    height: 9px;
+
+    background: var(--surface);
+    border: 2px dashed var(--text-muted);
+}
+
+.leg-transfer .leg-info strong {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Leg information */
+
+.leg-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 22px;
+
+    color: var(--text-secondary);
+    font-family: "Figtree", sans-serif;
+    font-size: 13px;
+}
+
+.leg-info strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.leg-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    background: var(--surface-secondary);
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+.leg-destination {
+    color: var(--text-muted);
+}
+
+/* Last timeline indicator */
+
+.journey-leg:last-child .leg-line {
+    display: none;
+}
+
+
+.leg-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+
+    background: var(--surface-secondary);
+    color: var(--accent);
+    border-radius: 8px;
+
+    font-size: 19px;
+    font-weight: normal;
+    line-height: 1;
+
+    font-variation-settings:
+        "FILL" 0,
+        "wght" 100,
+        "GRAD" 0,
+        "opsz" 24;
 }
